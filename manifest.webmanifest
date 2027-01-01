@@ -1,0 +1,10 @@
+{
+  "name": "Nexora — Vos outils numériques",
+  "short_name": "Nexora",
+  "description": "Une boîte à outils numérique simple et rapide.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8f7fc",
+  "theme_color": "#7557e8",
+  "icons": [{"src":"assets/favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

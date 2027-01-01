@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7557e8">
+  <meta name="description" content="Nexora rassemble des outils numériques gratuits, simples et rapides : PDF, images, texte, calcul, développeurs et productivité.">
+  <meta property="og:title" content="Nexora — Tous vos outils, au même endroit">
+  <meta property="og:description" content="Une boîte à outils numérique simple, rapide et pratique.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <title>Nexora — Tous vos outils, au même endroit</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Nexora, accueil">
+        <span class="brand-mark">N</span><span>Nexora<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#home" class="nav-link active" data-view="home" data-i18n="nav_home">Accueil</a>
+        <a href="#tools" class="nav-link" data-view="tools" data-i18n="nav_tools">Outils</a>
+        <a href="#community" class="nav-link" data-view="community" data-i18n="nav_community">Communauté</a>
+        <a href="#favorites" class="nav-link" data-view="favorites" data-i18n="nav_favorites">Favoris</a>
+      </nav>
+      <div class="top-actions">
+        <label class="language-wrap" aria-label="Language">
+          <span class="sr-only">Langue</span>
+          <select id="language-select" class="select-compact">
+            <option value="fr">FR</option><option value="en">EN</option><option value="es">ES</option>
+            <option value="de">DE</option><option value="it">IT</option><option value="pt">PT</option>
+            <option value="zh">中文</option><option value="ar">عربي</option><option value="ja">日本語</option>
+          </select>
+        </label>
+        <button class="icon-button" id="theme-toggle" aria-label="Changer de thème" title="Changer de thème">☾</button>
+        <button class="button button-soft button-small" id="account-button" data-i18n="sign_in">Se connecter</button>
+        <button class="mobile-menu-button" id="mobile-menu" aria-label="Ouvrir le menu">☰</button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="hero-section">
+        <div class="hero-glow hero-glow-one"></div><div class="hero-glow hero-glow-two"></div>
+        <div class="hero-content">
+          <div class="eyebrow"><span class="eyebrow-pulse"></span><span data-i18n="hero_badge">Votre boîte à outils numérique</span></div>
+          <h1 data-i18n="hero_title">Tout ce qu’il vous faut.<br><span>Au même endroit.</span></h1>
+          <p data-i18n="hero_text">Des outils pratiques, rapides et simples à utiliser. Pas de prise de tête, juste ce dont vous avez besoin.</p>
+          <div class="hero-search" role="search">
+            <span class="search-icon">⌕</span>
+            <input id="hero-search" type="search" placeholder="Que souhaitez-vous faire ?" data-i18n-placeholder="search_placeholder" autocomplete="off">
+            <kbd>↵</kbd>
+          </div>
+          <div class="hero-quicklinks"><span data-i18n="popular">Populaires :</span><button data-search="QR code">QR code</button><button data-search="PDF">PDF</button><button data-search="Image">Image</button><button data-search="JSON">JSON</button></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="floating-card float-card-main"><span class="float-icon purple">✦</span><div><b>Tout simplement utile.</b><small>30 outils à portée de clic</small></div><span class="sparkle">✧</span></div>
+          <div class="floating-card float-card-top"><span class="mini-icon">⌘</span><div><b>Rapide</b><small>Dans votre navigateur</small></div></div>
+          <div class="floating-card float-card-bottom"><span class="mini-icon green">✓</span><div><b>Vos fichiers restent privés</b><small>Traitement local pour les outils compatibles</small></div></div>
+          <div class="hero-orb"><span>N</span></div>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="Avantages">
+        <div><span class="trust-icon">⚡</span><span data-i18n="trust_fast">Rapide et simple</span></div>
+        <div><span class="trust-icon">◈</span><span data-i18n="trust_private">Traitement local quand possible</span></div>
+        <div><span class="trust-icon">♡</span><span data-i18n="trust_free">Gratuit pour commencer</span></div>
+      </section>
+
+      <section class="content-section" id="tool-section">
+        <div class="section-heading">
+          <div><div class="section-kicker" data-i18n="explore">À DÉCOUVRIR</div><h2 id="section-title" data-i18n="tools_title">Les outils à portée de main</h2><p id="section-subtitle" data-i18n="tools_subtitle">Choisissez un outil et passez à l’action.</p></div>
+          <a href="#tools" class="text-link" data-view-link="tools"><span data-i18n="see_all">Voir tous les outils</span> <span>↗</span></a>
+        </div>
+        <div class="toolbar">
+          <div class="category-list" id="category-list" aria-label="Catégories"></div>
+          <div class="toolbar-search"><span>⌕</span><input id="tools-search" type="search" placeholder="Rechercher un outil…" data-i18n-placeholder="search_tool_placeholder"></div>
+        </div>
+        <div class="results-meta"><span id="results-count">30 outils</span><span id="filter-note"></span></div>
+        <div class="tools-grid" id="tools-grid"></div>
+        <div class="empty-state hidden" id="empty-state"><div class="empty-emoji">⌕</div><h3 data-i18n="nothing_found">Aucun outil trouvé</h3><p data-i18n="try_other">Essayez un autre mot-clé ou une autre catégorie.</p><button class="button button-soft" id="clear-filters" data-i18n="reset_filters">Réinitialiser les filtres</button></div>
+      </section>
+
+      <section class="feature-banner">
+        <div class="feature-copy"><div class="section-kicker">NEXORA, PARTOUT AVEC VOUS</div><h2>Un espace simple.<br><span>À votre façon.</span></h2><p>Retrouvez vos outils favoris et installez Nexora sur vos appareils compatibles pour y accéder encore plus vite.</p><a class="button button-primary" href="#profile" data-view-link="profile">Personnaliser mon espace <span>→</span></a></div>
+        <div class="feature-visual" aria-hidden="true"><div class="device device-back"></div><div class="device device-front"><div class="device-top"><span></span><span></span><span></span></div><div class="device-logo">N</div><div class="device-lines"><i></i><i></i><i></i></div><div class="device-chips"><b>PDF</b><b>IMG</b><b>TXT</b></div></div><div class="feature-star star-one">✦</div><div class="feature-star star-two">✧</div></div>
+      </section>
+
+      <section class="bottom-cta"><div><div class="section-kicker">UNE PLATEFORME QUI ÉVOLUE</div><h2>Une idée d’outil ?</h2><p>Aidez Nexora à grandir en proposant la prochaine fonctionnalité.</p></div><button class="button button-primary" id="suggest-open">Proposer un outil <span>↗</span></button></section>
+      <div id="dynamic-view" class="hidden"></div>
+    </main>
+
+    <footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">N</span><span>Nexora<span class="brand-dot">.</span></span></a><p>Des outils utiles. Une expérience plus simple.</p><div class="footer-links"><a href="#help" data-view-link="help">Aide</a><a href="#privacy" data-view-link="privacy">Confidentialité</a><a href="#suggest" id="footer-suggest">Suggestions</a></div><small>© <span id="year"></span> Nexora. Tous droits réservés.</small></footer>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header"><div><div class="modal-kicker" id="modal-kicker">OUTIL NEXORA</div><h2 id="modal-title">Outil</h2><p id="modal-description"></p></div><button class="icon-button modal-close" id="modal-close" aria-label="Fermer">×</button></div>
+      <div class="modal-body" id="modal-body"></div>
+    </section>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
